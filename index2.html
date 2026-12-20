@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة تعلّم الإنجليزية | MADE BY YOUSEF</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 50%, #f8fafc 100%);
+            min-height: 100vh;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .font-en {
+            font-family: 'Inter', sans-serif;
+            direction: ltr;
+            unicode-bidi: isolate;
+        }
+        .word-chip {
+            display: inline-block;
+            padding: 1px 4px;
+            margin: 1px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .word-chip:hover {
+            background-color: #bae6fd;
+            color: #0369a1;
+            transform: translateY(-1px);
+        }
+        .word-chip:active {
+            transform: scale(0.95);
+        }
+        .tab-active {
+            background-color: #0284c7;
+            color: #ffffff;
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-4px); }
+        }
+        .mascot-float {
+            animation: float 3s ease-in-out infinite;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased">
+
+    <!-- ==================== LOGIN SCREEN ==================== -->
+    <div id="login-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-gradient-to-br from-sky-100 via-white to-blue-100 overflow-y-auto">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl border border-sky-100 p-6 sm:p-8 my-auto fade-in">
+            <!-- Cute Cat Mascot -->
+            <div class="flex flex-col items-center mb-5">
+                <div class="w-24 h-24 mascot-float">
+                    <svg viewBox="0 0 120 120" class="w-full h-full drop-shadow-md">
+                        <!-- Ears -->
+                        <polygon points="22,48 16,14 48,32" fill="#38bdf8"/>
+                        <polygon points="26,42 22,22 42,34" fill="#bae6fd"/>
+                        <polygon points="98,48 104,14 72,32" fill="#38bdf8"/>
+                        <polygon points="94,42 98,22 78,34" fill="#bae6fd"/>
+                        <!-- Head -->
+                        <circle cx="60" cy="64" r="40" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+                        <!-- Glasses Frame -->
+                        <circle cx="42" cy="60" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+                        <circle cx="78" cy="60" r="14" fill="#ffffff" stroke="#0f172a" stroke-width="3.5"/>
+                        <line x1="56" y1="60" x2="64" y2="60" stroke="#0f172a" stroke-width="3.5"/>
+                        <line x1="28" y1="58" x2="21" y2="54" stroke="#0f172a" stroke-width="3"/>
+                        <line x1="92" y1="58" x2="99" y2="54" stroke="#0f172a" stroke-width="3"/>
+                        <!-- Eyes -->
+                        <circle cx="43" cy="60" r="5" fill="#0f172a"/>
+                        <circle cx="45" cy="58" r="1.8" fill="#ffffff"/>
+                        <circle cx="79" cy="60" r="5" fill="#0f172a"/>
+                        <circle cx="81" cy="58" r="1.8" fill="#ffffff"/>
+                        <!-- Cheeks -->
+                        <ellipse cx="32" cy="76" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.7"/>
+                        <ellipse cx="88" cy="76" rx="6" ry="3.5" fill="#f9a8d4" opacity="0.7"/>
+                        <!-- Nose & Smile -->
+                        <polygon points="56,70 64,70 60,75" fill="#f472b6"/>
+                        <path d="M52 79 Q60 87 68 79" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <h1 class="text-2xl sm:text-3xl font-extrabold text-sky-700 mt-2">أهلاً بك في رحلتك</h1>
+                <p class="text-sm text-slate-500 mt-1 text-center">تعلّم اللغة الإنجليزية بسهولة مع الصوت البشري والقصص التفاعلية</p>
+            </div>
+
+            <form id="login-form" class="space-y-4">
+                <!-- Name Input -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الاسم</label>
+                    <input type="text" id="login-name-input" required maxlength="30" placeholder="اكتب اسمك هنا..."
+                        class="w-full px-4 py-3 rounded-2xl bg-sky-50 border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-slate-800 font-semibold transition">
+                </div>
+
+                <!-- Avatar Upload or Emoji Pick -->
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-2">الصورة الشخصية أو اختر رمزاً</label>
+                    <div class="flex items-center gap-3 mb-3">
+                        <div id="login-avatar-preview" class="w-16 h-16 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-3xl overflow-hidden shrink-0">
+                            😺
+                        </div>
+                        <label class="flex-1 cursor-pointer bg-slate-50 hover:bg-sky-50 border-2 border-dashed border-sky-300 rounded-2xl p-3 text-center transition">
+                            <span class="text-xs sm:text-sm font-bold text-sky-700 block">رفع صورة من جهازك</span>
+                            <span class="text-[11px] text-slate-400">JPG / PNG</span>
+                            <input type="file" id="login-file-input" accept="image/*" class="hidden">
+                        </label>
+                    </div>
+                    <div class="flex items-center justify-between gap-2" id="emoji-picker">
+                        <button type="button" data-emoji="😺" class="emoji-btn w-11 h-11 rounded-xl bg-sky-100 border-2 border-sky-500 text-2xl flex items-center justify-center transition hover:scale-105">😺</button>
+                        <button type="button" data-emoji="😎" class="emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105">😎</button>
+                        <button type="button" data-emoji="🚀" class="emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105">🚀</button>
+                        <button type="button" data-emoji="🌟" class="emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105">🌟</button>
+                        <button type="button" data-emoji="🦊" class="emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105">🦊</button>
+                        <button type="button" data-emoji="🎓" class="emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105">🎓</button>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-2xl bg-sky-600 hover:bg-sky-700 active:scale-[0.98] text-white font-extrabold text-lg shadow-lg shadow-sky-200 transition">
+                    ابدأ التعلّم الآن ←
+                </button>
+            </form>
+
+            <!-- Prominent Signature -->
+            <div class="mt-6 pt-4 border-t border-sky-100 text-center">
+                <div class="font-en inline-flex items-center gap-2 px-5 py-2 rounded-full bg-sky-50 border-2 border-sky-200 text-sky-700 font-extrabold text-xs tracking-[0.22em] uppercase">
+                    <span>✨</span> MADE BY YOUSEF <span>✨</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN APP ==================== -->
+    <div id="main-app" class="hidden min-h-screen flex flex-col pb-24 md:pb-8">
+        <!-- Header -->
+        <header class="sticky top-0 z-30 bg-white/90 backdrop-blur-md border-b border-sky-100 shadow-sm">
+            <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+                <!-- User Profile -->
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="header-avatar" class="w-11 h-11 rounded-2xl bg-sky-100 border-2 border-sky-300 flex items-center justify-center text-2xl overflow-hidden shrink-0">
+                        😺
+                    </div>
+                    <div class="min-w-0">
+                        <div class="font-extrabold text-slate-800 text-sm sm:text-base truncate" id="header-user-name">متعلم</div>
+                        <div class="flex items-center gap-2 text-xs font-bold">
+                            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-700" id="header-xp">0 XP</span>
+                            <span class="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700" id="header-level">المستوى 1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-sky-50 p-1.5 rounded-2xl border border-sky-100">
+                    <button type="button" onclick="switchTab('conversations')" data-tab="conversations" class="nav-btn tab-active px-4 py-2 rounded-xl text-sm font-bold transition">المحادثات</button>
+                    <button type="button" onclick="switchTab('stories')" data-tab="stories" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-white transition">الروايات</button>
+                    <button type="button" onclick="switchTab('translator')" data-tab="translator" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-white transition">المترجم</button>
+                    <button type="button" onclick="switchTab('dictionary')" data-tab="dictionary" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-white transition">القاموس</button>
+                    <button type="button" onclick="switchTab('saved')" data-tab="saved" class="nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-white transition flex items-center gap-1.5">
+                        <span>المحفوظات</span>
+                        <span id="saved-count-desktop" class="px-1.5 py-0.5 text-[11px] rounded-full bg-pink-100 text-pink-700">0</span>
+                    </button>
+                </nav>
+
+                <!-- Logout -->
+                <button type="button" onclick="logoutUser()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition shrink-0">
+                    تغيير الحساب
+                </button>
+            </div>
+        </header>
+
+        <!-- Content Container -->
+        <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-5 space-y-5">
+            <!-- Mascot Banner -->
+            <div class="bg-gradient-to-l from-sky-600 to-blue-500 text-white rounded-3xl p-4 sm:p-5 shadow-md flex items-center gap-4">
+                <div class="w-16 h-16 shrink-0 bg-white/15 rounded-2xl p-1.5 mascot-float">
+                    <svg viewBox="0 0 120 120" class="w-full h-full">
+                        <polygon points="22,48 16,14 48,32" fill="#bae6fd"/>
+                        <polygon points="98,48 104,14 72,32" fill="#bae6fd"/>
+                        <circle cx="60" cy="64" r="40" fill="#ffffff"/>
+                        <circle cx="42" cy="60" r="13" fill="#e0f2fe" stroke="#0f172a" stroke-width="3.5"/>
+                        <circle cx="78" cy="60" r="13" fill="#e0f2fe" stroke="#0f172a" stroke-width="3.5"/>
+                        <line x1="55" y1="60" x2="65" y2="60" stroke="#0f172a" stroke-width="3.5"/>
+                        <circle cx="43" cy="60" r="4.5" fill="#0f172a"/>
+                        <circle cx="79" cy="60" r="4.5" fill="#0f172a"/>
+                        <polygon points="56,70 64,70 60,75" fill="#f472b6"/>
+                        <path d="M52 79 Q60 87 68 79" fill="none" stroke="#0f172a" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p id="mascot-message" class="font-bold text-sm sm:text-base leading-relaxed">مرحباً! اضغط على أي كلمة إنجليزية لمعرفة معناها وحفظها في المحفوظات، وكل استماع يمنحك نقاط XP.</p>
+                </div>
+            </div>
+
+            <!-- ==================== TAB 1: CONVERSATIONS ==================== -->
+            <section id="tab-conversations" class="space-y-5 fade-in">
+                <div>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">المحادثات اليومية التفاعلية</h2>
+                    <p class="text-sm text-slate-500 mt-0.5">اختر قسماً للاستماع إلى آلاف الجمل المتنوعة بصوت واضح وترجمة فورية</p>
+                </div>
+
+                <!-- Categories Grid -->
+                <div id="categories-grid" class="flex gap-2.5 overflow-x-auto pb-2 no-scrollbar sm:grid sm:grid-cols-4 sm:overflow-visible">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Active Category Header & Filters -->
+                <div class="bg-white rounded-3xl p-4 border border-sky-100 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 id="active-cat-title" class="text-lg font-extrabold text-sky-700">في المقهى</h3>
+                        <p id="active-cat-count" class="text-xs text-slate-500">أكثر من 5,000 تنويعة جملة تفاعلية</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 flex-wrap">
+                        <button type="button" onclick="setConvLevel('all')" data-clvl="all" class="clvl-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white transition">الكل</button>
+                        <button type="button" onclick="setConvLevel('easy')" data-clvl="easy" class="clvl-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-emerald-50 text-emerald-700 transition">سهل</button>
+                        <button type="button" onclick="setConvLevel('medium')" data-clvl="medium" class="clvl-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-pink-50 text-pink-700 transition">متوسط</button>
+                        <button type="button" onclick="setConvLevel('hard')" data-clvl="hard" class="clvl-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-rose-50 text-rose-700 transition">صعب</button>
+                    </div>
+                </div>
+
+                <!-- Sentences List -->
+                <div id="sentences-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Rendered by JS -->
+                </div>
+
+                <!-- Pagination -->
+                <div class="flex items-center justify-center gap-3 pt-2">
+                    <button type="button" onclick="changeConvPage(-1)" class="px-4 py-2 rounded-xl bg-white border border-sky-200 text-sky-700 font-bold text-sm hover:bg-sky-50 transition">السابق</button>
+                    <span id="conv-page-info" class="text-sm font-bold text-slate-600 bg-white px-4 py-2 rounded-xl border border-slate-100">صفحة 1</span>
+                    <button type="button" onclick="changeConvPage(1)" class="px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-sm hover:bg-sky-700 transition">التالي</button>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 2: STORIES / NOVELS ==================== -->
+            <section id="tab-stories" class="hidden space-y-5 fade-in">
+                <!-- Stories Library View -->
+                <div id="stories-list-view" class="space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                        <div>
+                            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">الروايات والقصص التفاعلية (32+ قصة)</h2>
+                            <p class="text-sm text-slate-500 mt-0.5">اضغط على أي قصة ثم اضغط على أي جملة لقراءتها وترجمتها فوراً</p>
+                        </div>
+                        <button type="button" onclick="openAddStoryModal()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition self-start sm:self-auto">
+                            + إضافة قصة جديدة
+                        </button>
+                    </div>
+
+                    <!-- Search & Level Filter -->
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="story-search-input" oninput="renderStoriesGrid()" placeholder="ابحث عن قصة أو نوع..."
+                            class="flex-1 px-4 py-3 rounded-2xl bg-white border border-slate-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-sm">
+                        <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-slate-200 overflow-x-auto no-scrollbar">
+                            <button type="button" onclick="setStoryLevel('all')" data-slvl="all" class="slvl-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white whitespace-nowrap transition">الكل</button>
+                            <button type="button" onclick="setStoryLevel('easy')" data-slvl="easy" class="slvl-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-emerald-700 hover:bg-emerald-50 whitespace-nowrap transition">سهل</button>
+                            <button type="button" onclick="setStoryLevel('medium')" data-slvl="medium" class="slvl-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-pink-700 hover:bg-pink-50 whitespace-nowrap transition">متوسط</button>
+                            <button type="button" onclick="setStoryLevel('hard')" data-slvl="hard" class="slvl-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-rose-700 hover:bg-rose-50 whitespace-nowrap transition">متقدم</button>
+                        </div>
+                    </div>
+
+                    <div id="stories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <!-- Story Reader View -->
+                <div id="story-reader-view" class="hidden space-y-4">
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-sky-100 shadow-sm space-y-3">
+                        <div class="flex items-start justify-between gap-3">
+                            <div class="flex items-center gap-3">
+                                <button type="button" onclick="closeStoryReader()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-sky-100 text-slate-700 font-bold text-sm transition">
+                                    → العودة
+                                </button>
+                                <div>
+                                    <h3 id="reader-title" class="text-lg sm:text-xl font-extrabold text-slate-800"></h3>
+                                    <p id="reader-desc" class="text-xs sm:text-sm text-slate-500"></p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-2 flex-wrap pt-2 border-t border-slate-100">
+                            <button type="button" id="play-story-btn" onclick="togglePlayFullStory()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition">
+                                ▶ تشغيل القصة بالكامل
+                            </button>
+                            <button type="button" id="toggle-trans-btn" onclick="toggleAllStoryTranslations()" class="px-4 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs sm:text-sm font-bold transition">
+                                إظهار كل الترجمات
+                            </button>
+                            <button type="button" onclick="openAddWordModal()" class="px-4 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 border border-amber-200 text-xs sm:text-sm font-bold transition">
+                                + إضافة كلمة للقاموس
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="story-sentences-container" class="space-y-3">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- ==================== TAB 3: DICTIONARY ==================== -->
+            <section id="tab-dictionary" class="hidden space-y-5 fade-in">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">القاموس الإنجليزي - العربي</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">بحث فوري، فلترة حسب الفئة والحرف، مع إمكانية إضافة كلماتك الخاصة</p>
+                    </div>
+                    <button type="button" onclick="openAddWordModal()" class="px-4 py-2.5 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white text-sm font-bold shadow-sm transition self-start sm:self-auto">
+                        + إضافة كلمة جديدة
+                    </button>
+                </div>
+
+                <!-- Search & Category Filter -->
+                <div class="bg-white p-4 rounded-3xl border border-sky-100 shadow-sm space-y-3">
+                    <input type="text" id="dict-search-input" oninput="renderDictionary()" placeholder="ابحث بالإنجليزية أو العربية..."
+                        class="w-full px-4 py-3 rounded-2xl bg-sky-50/60 border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-sm">
+
+                    <!-- Categories -->
+                    <div id="dict-categories" class="flex gap-1.5 overflow-x-auto pb-1 no-scrollbar">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Alphabet -->
+                    <div id="dict-alphabet" class="flex gap-1 overflow-x-auto pb-1 no-scrollbar font-en">
+                        <!-- Rendered by JS -->
+                    </div>
+                </div>
+
+                <div id="dictionary-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 4: SAVED WORDS ==================== -->
+            <section id="tab-saved" class="hidden space-y-5 fade-in">
+                <div class="flex items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">الكلمات المحفوظة</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">كل الكلمات التي نقرت عليها وحفظتها من المحادثات أو القصص</p>
+                    </div>
+                </div>
+
+                <div id="saved-words-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                    <!-- Rendered by JS -->
+                </div>
+            </section>
+
+            <!-- ==================== TAB 5: INTERACTIVE TRANSLATOR ==================== -->
+            <section id="tab-translator" class="hidden space-y-5 fade-in">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-extrabold text-slate-800">المترجم الذكي (كتابة، صور، كاميرا)</h2>
+                        <p class="text-sm text-slate-500 mt-0.5">ترجم النصوص مباشرة، أو ارفع صورة، أو التقط نصاً بالكاميرا مع قراءة صوتية وحفظ الكلمات</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 bg-white p-1.5 rounded-2xl border border-sky-100 self-start sm:self-auto">
+                        <button type="button" onclick="switchTranslatorMode('text')" data-tmode="text" class="tmode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sky-600 text-white transition">✍️ كتابة</button>
+                        <button type="button" onclick="switchTranslatorMode('image')" data-tmode="image" class="tmode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-sky-50 transition">🖼️ صورة</button>
+                        <button type="button" onclick="switchTranslatorMode('camera')" data-tmode="camera" class="tmode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold text-slate-600 hover:bg-sky-50 transition">📷 كاميرا</button>
+                    </div>
+                </div>
+
+                <!-- Mode A: Direct Text Translation -->
+                <div id="tmode-text" class="bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="flex items-center gap-2 text-sm font-extrabold text-sky-700">
+                            <span id="trans-dir-label">الإنجليزية ← العربية</span>
+                        </div>
+                        <button type="button" onclick="swapTranslationDirection()" class="px-3.5 py-1.5 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">
+                            ⇄ تبديل الاتجاه
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <textarea id="trans-source-input" rows="5" oninput="runDirectTranslation()" placeholder="اكتب النص هنا..."
+                                class="w-full p-4 rounded-2xl bg-sky-50/60 border border-sky-200 focus:border-sky-500 focus:ring-4 focus:ring-sky-100 outline-none text-base leading-relaxed"></textarea>
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <button type="button" onclick="speakSourceText(1.0)" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold transition">🔊 استماع</button>
+                                    <button type="button" onclick="clearTranslationInput()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-bold transition">مسح</button>
+                                </div>
+                                <span id="trans-status-badge" class="text-[11px] font-bold text-slate-400">جاهز</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-sky-50/80 rounded-2xl p-4 border border-sky-200 flex flex-col justify-between min-h-[160px]">
+                            <div>
+                                <div class="text-xs font-bold text-sky-600 mb-2">الترجمة التفاعلية (انقر على أي كلمة لحفظها):</div>
+                                <div id="trans-output-words" class="text-base sm:text-lg font-bold text-slate-800 leading-relaxed">ستظهر الترجمة هنا...</div>
+                            </div>
+                            <div class="flex items-center justify-end gap-2 mt-4 pt-2 border-t border-sky-200/60">
+                                <button type="button" onclick="copyTranslationResult()" class="px-3 py-1.5 rounded-xl bg-white hover:bg-sky-100 text-sky-700 border border-sky-200 text-xs font-bold transition">📋 نسخ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode B: Image Upload OCR Translation -->
+                <div id="tmode-image" class="hidden bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
+                    <label class="block cursor-pointer bg-sky-50/70 hover:bg-sky-50 border-2 border-dashed border-sky-300 rounded-3xl p-6 text-center transition">
+                        <div class="text-4xl mb-2">🖼️</div>
+                        <div class="font-extrabold text-sky-700 text-base">اختر صورة تحتوي على نص إنجليزي</div>
+                        <div class="text-xs text-slate-500 mt-1">PNG / JPG / WEBP — سيتم استخراج النص وترجمته تلقائياً</div>
+                        <input type="file" id="ocr-image-input" accept="image/*" class="hidden">
+                    </label>
+
+                    <div id="ocr-image-preview-wrap" class="hidden grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                        <div class="rounded-2xl overflow-hidden border border-sky-200 bg-slate-50">
+                            <img id="ocr-image-preview" src="" alt="uploaded preview" class="w-full max-h-72 object-contain">
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-700">النص المستخرج من الصورة:</span>
+                                <span id="ocr-upload-status" class="text-xs font-bold text-sky-600">بانتظار التحليل...</span>
+                            </div>
+                            <textarea id="ocr-upload-text" rows="4" oninput="translateExtractedText(this.value, 'ocr-upload-translation')"
+                                class="font-en w-full p-3 rounded-2xl bg-sky-50 border border-sky-200 outline-none text-sm"></textarea>
+                            <div id="ocr-upload-translation" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">
+                                الترجمة ستظهر هنا...
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="speakText(document.getElementById('ocr-upload-text').value, 1.0)" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold transition">🔊 قراءة النص</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mode C: Live Camera OCR Translation -->
+                <div id="tmode-camera" class="hidden bg-white rounded-3xl p-5 border border-sky-100 shadow-sm space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap">
+                        <div class="text-sm font-extrabold text-slate-700">الكاميرا المباشرة لترجمة النصوص</div>
+                        <div class="flex items-center gap-2">
+                            <button type="button" id="start-camera-btn" onclick="startLiveCamera()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold transition">📷 تشغيل الكاميرا</button>
+                            <button type="button" id="capture-camera-btn" onclick="captureAndTranslateCamera()" disabled class="px-4 py-2 rounded-xl bg-emerald-600 disabled:opacity-40 hover:bg-emerald-700 text-white text-xs font-bold transition">📸 التقاط وترجمة</button>
+                            <button type="button" onclick="stopLiveCamera()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-rose-50 hover:text-rose-600 text-slate-600 text-xs font-bold transition">إيقاف</button>
+                        </div>
+                    </div>
+
+                    <div id="camera-error-box" class="hidden p-4 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm font-bold"></div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-start">
+                        <div class="rounded-2xl overflow-hidden bg-slate-900 aspect-video relative flex items-center justify-center">
+                            <video id="camera-video" autoplay playsinline muted class="w-full h-full object-cover"></video>
+                            <canvas id="camera-canvas" class="hidden"></canvas>
+                        </div>
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-extrabold text-slate-700">نتيجة الكاميرا:</span>
+                                <span id="camera-ocr-status" class="text-xs font-bold text-sky-600">الكاميرا متوقفة</span>
+                            </div>
+                            <textarea id="camera-ocr-text" rows="4" oninput="translateExtractedText(this.value, 'camera-ocr-translation')" placeholder="سيظهر النص الملتقط هنا..."
+                                class="font-en w-full p-3 rounded-2xl bg-sky-50 border border-sky-200 outline-none text-sm"></textarea>
+                            <div id="camera-ocr-translation" class="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-bold text-sm">
+                                الترجمة ستظهر هنا...
+                            </div>
+                            <button type="button" onclick="speakText(document.getElementById('camera-ocr-text').value, 1.0)" class="px-3.5 py-2 rounded-xl bg-sky-600 text-white text-xs font-bold transition">🔊 قراءة النص</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer Signature -->
+        <footer class="text-center py-5 border-t border-sky-100 bg-white/70 mt-4">
+            <p class="font-en text-xs font-extrabold tracking-[0.25em] text-sky-700 uppercase">MADE BY YOUSEF</p>
+        </footer>
+
+        <!-- Mobile Bottom Navigation -->
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-30 bg-white border-t border-sky-100 shadow-lg px-1 py-2 flex items-center justify-around">
+            <button type="button" onclick="switchTab('conversations')" data-tab="conversations" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-sky-600 bg-sky-50 font-bold text-[11px]">
+                <span class="text-base">💬</span>
+                <span>المحادثات</span>
+            </button>
+            <button type="button" onclick="switchTab('stories')" data-tab="stories" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <span class="text-base">📖</span>
+                <span>الروايات</span>
+            </button>
+            <button type="button" onclick="switchTab('translator')" data-tab="translator" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <span class="text-base">🌐</span>
+                <span>المترجم</span>
+            </button>
+            <button type="button" onclick="switchTab('dictionary')" data-tab="dictionary" class="mnav-btn flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <span class="text-base">📚</span>
+                <span>القاموس</span>
+            </button>
+            <button type="button" onclick="switchTab('saved')" data-tab="saved" class="mnav-btn relative flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]">
+                <span class="text-base">⭐</span>
+                <span>المحفوظات</span>
+                <span id="saved-count-mobile" class="absolute -top-1 left-1 px-1.5 py-0.2 rounded-full bg-pink-500 text-white text-[10px]">0</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- ==================== WORD POPUP MODAL ==================== -->
+    <div id="word-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeWordModal()">
+        <div class="w-full max-w-sm bg-white rounded-3xl shadow-2xl p-6 space-y-4 fade-in">
+            <div class="flex items-start justify-between gap-2">
+                <div>
+                    <h3 id="modal-word-en" class="font-en text-2xl font-extrabold text-sky-700"></h3>
+                    <p id="modal-word-ar" class="text-lg font-bold text-slate-800 mt-1"></p>
+                </div>
+                <button type="button" onclick="closeWordModal()" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold">✕</button>
+            </div>
+            <div class="flex items-center gap-2">
+                <button type="button" onclick="speakWordModal(1.0)" class="flex-1 py-2.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 font-bold text-sm transition">
+                    🔊 استماع
+                </button>
+                <button type="button" onclick="speakWordModal(0.7)" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-sm transition">
+                    0.7x
+                </button>
+            </div>
+            <button type="button" id="modal-save-btn" onclick="saveCurrentModalWord()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-md transition">
+                ⭐ حفظ في المحفوظات
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== ADD WORD MODAL ==================== -->
+    <div id="add-word-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAddWordModal()">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 space-y-4 fade-in">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-800">إضافة كلمة جديدة للقاموس</h3>
+                <button type="button" onclick="closeAddWordModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+            <form id="add-word-form" class="space-y-3">
+                <input type="text" id="new-word-en" required placeholder="English word (e.g. Courage)" class="font-en w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500">
+                <input type="text" id="new-word-ar" required placeholder="المعنى بالعربية (مثال: شجاعة)" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500">
+                <select id="new-word-cat" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500 text-sm font-semibold">
+                    <option value="عام">عام</option>
+                    <option value="أفعال">أفعال</option>
+                    <option value="صفات">صفات</option>
+                    <option value="محادثة">محادثة</option>
+                    <option value="سفر">سفر</option>
+                    <option value="عمل">عمل</option>
+                    <option value="طعام">طعام</option>
+                </select>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+                    حفظ الكلمة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADD STORY MODAL ==================== -->
+    <div id="add-story-modal" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-center justify-center p-4" onclick="if(event.target===this) closeAddStoryModal()">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl p-6 space-y-4 fade-in max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between">
+                <h3 class="text-lg font-extrabold text-slate-800">إضافة قصة جديدة</h3>
+                <button type="button" onclick="closeAddStoryModal()" class="w-9 h-9 rounded-full bg-slate-100 text-slate-600 font-bold">✕</button>
+            </div>
+            <form id="add-story-form" class="space-y-3">
+                <input type="text" id="new-story-title" required placeholder="عنوان القصة" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500">
+                <input type="text" id="new-story-desc" required placeholder="وصف قصير للقصة" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500">
+                <select id="new-story-level" class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none text-sm font-semibold">
+                    <option value="easy">سهل</option>
+                    <option value="medium">متوسط</option>
+                    <option value="hard">متقدم</option>
+                </select>
+                <textarea id="new-story-lines" rows="4" required placeholder="اكتب كل جملة في سطر بالشكل التالي:&#10;Hello my friend | مرحباً يا صديقي&#10;How are you today | كيف حالك اليوم"
+                    class="w-full px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 outline-none focus:border-sky-500 text-sm"></textarea>
+                <button type="submit" class="w-full py-3 rounded-2xl bg-sky-600 hover:bg-sky-700 text-white font-bold text-sm transition">
+                    إضافة القصة
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== TOAST NOTIFICATION ==================== -->
+    <div id="toast" class="hidden fixed bottom-24 md:bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-slate-900 text-white text-sm font-bold shadow-xl transition">
+    </div>
+
+    <!-- ==================== APPLICATION SCRIPT ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------- STORAGE KEYS ----------
+            const KEYS = {
+                user: 'yousef_en_user_v1',
+                saved: 'yousef_en_saved_v1',
+                customWords: 'yousef_en_cwords_v1',
+                customStories: 'yousef_en_cstories_v1'
+            };
+
+            // ---------- SAFE STORAGE HELPERS ----------
+            function loadJSON(key, fallback) {
+                try {
+                    const raw = localStorage.getItem(key);
+                    return raw ? JSON.parse(raw) : fallback;
+                } catch (e) {
+                    return fallback;
+                }
+            }
+
+            function saveJSON(key, val) {
+                try {
+                    localStorage.setItem(key, JSON.stringify(val));
+                } catch (e) {
+                    // Ignore quota errors gracefully
+                }
+            }
+
+            // ---------- STATE ----------
+            let currentUser = loadJSON(KEYS.user, null);
+            let savedWords = loadJSON(KEYS.saved, []);
+            let customWords = loadJSON(KEYS.customWords, []);
+            let customStories = loadJSON(KEYS.customStories, []);
+
+            let selectedEmoji = '😺';
+            let uploadedAvatarData = null;
+
+            let activeConvCat = 'cafe';
+            let activeConvLevel = 'all';
+            let convPage = 1;
+            const CONV_PAGE_SIZE = 10;
+
+            let activeStoryId = null;
+            let activeStoryLevel = 'all';
+            let activeStorySentenceIdx = null;
+            let showAllStoryTrans = false;
+            let isPlayingStory = false;
+            let playStoryTimer = null;
+
+            let activeDictCat = 'الكل';
+            let activeDictLetter = 'الكل';
+
+            let modalWordObj = null;
+            let preferredVoice = null;
+
+            // ---------- SPEECH SYNTHESIS ----------
+            function initVoices() {
+                if (!('speechSynthesis' in window)) return;
+                const voices = window.speechSynthesis.getVoices();
+                if (!voices || !voices.length) return;
+                preferredVoice = voices.find(v => v.lang === 'en-US' && /Google|Samantha|Microsoft|Natural/i.test(v.name))
+                    || voices.find(v => v.lang && v.lang.startsWith('en-US'))
+                    || voices.find(v => v.lang && v.lang.startsWith('en'))
+                    || null;
+            }
+            if ('speechSynthesis' in window) {
+                window.speechSynthesis.onvoiceschanged = initVoices;
+                initVoices();
+            }
+
+            window.speakText = function (text, rate) {
+                if (!('speechSynthesis' in window)) {
+                    showToast('متصفحك لا يدعم ميزة الصوت');
+                    return;
+                }
+                try {
+                    window.speechSynthesis.cancel();
+                    const utter = new SpeechSynthesisUtterance(String(text));
+                    utter.lang = 'en-US';
+                    utter.rate = rate || 1.0;
+                    if (preferredVoice) utter.voice = preferredVoice;
+                    window.speechSynthesis.speak(utter);
+                    addXP(2);
+                } catch (e) {
+                    showToast('تعذر تشغيل الصوت');
+                }
+            };
+
+            // ---------- TOAST & XP ----------
+            let toastTimer = null;
+            function showToast(msg) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = msg;
+                el.classList.remove('hidden');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => el.classList.add('hidden'), 2300);
+            }
+
+            const MASCOT_TIPS = [
+                'عمل رائع! الاستماع البطيء 0.7x يساعدك على إتقان النطق الصحيح.',
+                'اضغط على أي كلمة إنجليزية لا تعرفها لحفظها ومراجعتها لاحقاً.',
+                'كل قصة تنهي قراءتها تقرّبك خطوة كبيرة من الطلاقة.',
+                'الاستمرار يومياً لمدة 10 دقائق أفضل من ساعة مرة واحدة!'
+            ];
+
+            function addXP(points) {
+                if (!currentUser) return;
+                currentUser.xp = (currentUser.xp || 0) + points;
+                saveJSON(KEYS.user, currentUser);
+                updateHeaderUI();
+                if (currentUser.xp % 20 === 0) {
+                    const tip = MASCOT_TIPS[Math.floor(Math.random() * MASCOT_TIPS.length)];
+                    const mEl = document.getElementById('mascot-message');
+                    if (mEl) mEl.textContent = tip;
+                }
+            }
+
+            function updateHeaderUI() {
+                if (!currentUser) return;
+                document.getElementById('header-user-name').textContent = currentUser.name;
+                const xp = currentUser.xp || 0;
+                const lvl = Math.floor(xp / 100) + 1;
+                document.getElementById('header-xp').textContent = xp + ' XP';
+                document.getElementById('header-level').textContent = 'المستوى ' + lvl;
+                const av = document.getElementById('header-avatar');
+                if (currentUser.avatar && currentUser.avatar.startsWith('data:')) {
+                    av.innerHTML = `<img src="${currentUser.avatar}" class="w-full h-full object-cover" alt="avatar">`;
+                } else {
+                    av.textContent = currentUser.avatar || '😺';
+                }
+                const c = savedWords.length;
+                document.getElementById('saved-count-desktop').textContent = c;
+                document.getElementById('saved-count-mobile').textContent = c;
+            }
+
+            // ---------- LOGIN LOGIC ----------
+            document.querySelectorAll('.emoji-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    selectedEmoji = btn.dataset.emoji;
+                    uploadedAvatarData = null;
+                    document.getElementById('login-avatar-preview').textContent = selectedEmoji;
+                    document.querySelectorAll('.emoji-btn').forEach(b => {
+                        b.className = 'emoji-btn w-11 h-11 rounded-xl bg-slate-100 border-2 border-transparent text-2xl flex items-center justify-center transition hover:scale-105';
+                    });
+                    btn.className = 'emoji-btn w-11 h-11 rounded-xl bg-sky-100 border-2 border-sky-500 text-2xl flex items-center justify-center transition hover:scale-105';
+                });
+            });
+
+            document.getElementById('login-file-input').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    uploadedAvatarData = ev.target.result;
+                    document.getElementById('login-avatar-preview').innerHTML = `<img src="${uploadedAvatarData}" class="w-full h-full object-cover" alt="preview">`;
+                };
+                reader.readAsDataURL(file);
+            });
+
+            document.getElementById('login-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('login-name-input').value.trim();
+                if (!name) return;
+                currentUser = {
+                    name: name,
+                    avatar: uploadedAvatarData || selectedEmoji,
+                    xp: (currentUser && currentUser.xp) ? currentUser.xp : 0
+                };
+                saveJSON(KEYS.user, currentUser);
+                enterApp();
+            });
+
+            window.logoutUser = function () {
+                stopPlayFullStory();
+                document.getElementById('main-app').classList.add('hidden');
+                document.getElementById('login-screen').classList.remove('hidden');
+                if (currentUser) {
+                    document.getElementById('login-name-input').value = currentUser.name;
+                }
+            };
+
+            function enterApp() {
+                document.getElementById('login-screen').classList.add('hidden');
+                document.getElementById('main-app').classList.remove('hidden');
+                updateHeaderUI();
+                renderCategories();
+                renderConversations();
+                renderStoriesGrid();
+                renderDictFilters();
+                renderDictionary();
+                renderSavedWords();
+            }
+
+            // ---------- NAVIGATION ----------
+            window.switchTab = function (tabName) {
+                if (tabName !== 'stories') stopPlayFullStory();
+                if (tabName !== 'translator') stopLiveCamera();
+                ['conversations', 'stories', 'translator', 'dictionary', 'saved'].forEach(t => {
+                    const sec = document.getElementById('tab-' + t);
+                    if (sec) sec.classList.toggle('hidden', t !== tabName);
+                });
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    if (btn.dataset.tab === tabName) {
+                        btn.className = 'nav-btn tab-active px-4 py-2 rounded-xl text-sm font-bold transition flex items-center gap-1.5';
+                    } else {
+                        btn.className = 'nav-btn px-4 py-2 rounded-xl text-sm font-bold text-slate-600 hover:bg-white transition flex items-center gap-1.5';
+                    }
+                });
+                document.querySelectorAll('.mnav-btn').forEach(btn => {
+                    if (btn.dataset.tab === tabName) {
+                        btn.className = 'mnav-btn relative flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-sky-600 bg-sky-50 font-bold text-[11px]';
+                    } else {
+                        btn.className = 'mnav-btn relative flex flex-col items-center gap-0.5 px-2 py-1.5 rounded-xl text-slate-500 font-bold text-[11px]';
+                    }
+                });
+            };
+
+            // ---------- BASE DICTIONARY ----------
+            const BASE_DICT = [
+                { en: 'hello', ar: 'مرحباً', cat: 'محادثة' },
+                { en: 'welcome', ar: 'أهلاً بك', cat: 'محادثة' },
+                { en: 'please', ar: 'من فضلك', cat: 'محادثة' },
+                { en: 'thank', ar: 'شكراً / يشكر', cat: 'محادثة' },
+                { en: 'sorry', ar: 'آسف', cat: 'محادثة' },
+                { en: 'excuse', ar: 'اعذرني', cat: 'محادثة' },
+                { en: 'coffee', ar: 'قهوة', cat: 'طعام' },
+                { en: 'tea', ar: 'شاي', cat: 'طعام' },
+                { en: 'water', ar: 'ماء', cat: 'طعام' },
+                { en: 'milk', ar: 'حليب', cat: 'طعام' },
+                { en: 'sugar', ar: 'سكر', cat: 'طعام' },
+                { en: 'bread', ar: 'خبز', cat: 'طعام' },
+                { en: 'menu', ar: 'قائمة الطعام', cat: 'طعام' },
+                { en: 'order', ar: 'طلب / يطلب', cat: 'طعام' },
+                { en: 'bill', ar: 'الفاتورة', cat: 'طعام' },
+                { en: 'delicious', ar: 'لذيذ', cat: 'صفات' },
+                { en: 'street', ar: 'شارع', cat: 'سفر' },
+                { en: 'station', ar: 'محطة', cat: 'سفر' },
+                { en: 'airport', ar: 'مطار', cat: 'سفر' },
+                { en: 'ticket', ar: 'تذكرة', cat: 'سفر' },
+                { en: 'passport', ar: 'جواز سفر', cat: 'سفر' },
+                { en: 'hotel', ar: 'فندق', cat: 'سفر' },
+                { en: 'flight', ar: 'رحلة جوية', cat: 'سفر' },
+                { en: 'map', ar: 'خريطة', cat: 'سفر' },
+                { en: 'right', ar: 'يمين / صحيح', cat: 'سفر' },
+                { en: 'left', ar: 'يسار', cat: 'سفر' },
+                { en: 'work', ar: 'عمل / يعمل', cat: 'عمل' },
+                { en: 'office', ar: 'مكتب', cat: 'عمل' },
+                { en: 'meeting', ar: 'اجتماع', cat: 'عمل' },
+                { en: 'project', ar: 'مشروع', cat: 'عمل' },
+                { en: 'manager', ar: 'مدير', cat: 'عمل' },
+                { en: 'email', ar: 'بريد إلكتروني', cat: 'عمل' },
+                { en: 'computer', ar: 'حاسوب', cat: 'عمل' },
+                { en: 'team', ar: 'فريق', cat: 'عمل' },
+                { en: 'report', ar: 'تقرير', cat: 'عمل' },
+                { en: 'hospital', ar: 'مستشفى', cat: 'عام' },
+                { en: 'doctor', ar: 'طبيب', cat: 'عام' },
+                { en: 'medicine', ar: 'دواء', cat: 'عام' },
+                { en: 'health', ar: 'صحة', cat: 'عام' },
+                { en: 'price', ar: 'سعر', cat: 'عام' },
+                { en: 'discount', ar: 'خصم', cat: 'عام' },
+                { en: 'money', ar: 'مال', cat: 'عام' },
+                { en: 'friend', ar: 'صديق', cat: 'عام' },
+                { en: 'family', ar: 'عائلة', cat: 'عام' },
+                { en: 'morning', ar: 'صباح', cat: 'عام' },
+                { en: 'evening', ar: 'مساء', cat: 'عام' },
+                { en: 'today', ar: 'اليوم', cat: 'عام' },
+                { en: 'tomorrow', ar: 'غداً', cat: 'عام' },
+                { en: 'always', ar: 'دائماً', cat: 'عام' },
+                { en: 'never', ar: 'أبداً', cat: 'عام' },
+                { en: 'happy', ar: 'سعيد', cat: 'صفات' },
+                { en: 'calm', ar: 'هادئ', cat: 'صفات' },
+                { en: 'kind', ar: 'لطيف / طيب', cat: 'صفات' },
+                { en: 'brave', ar: 'شجاع', cat: 'صفات' },
+                { en: 'smart', ar: 'ذكي', cat: 'صفات' },
+                { en: 'fast', ar: 'سريع', cat: 'صفات' },
+                { en: 'slow', ar: 'بطيء', cat: 'صفات' },
+                { en: 'warm', ar: 'دافئ', cat: 'صفات' },
+                { en: 'quiet', ar: 'هادئ', cat: 'صفات' },
+                { en: 'strong', ar: 'قوي', cat: 'صفات' },
+                { en: 'easy', ar: 'سهل', cat: 'صفات' },
+                { en: 'important', ar: 'مهم', cat: 'صفات' },
+                { en: 'beautiful', ar: 'جميل', cat: 'صفات' },
+                { en: 'learn', ar: 'يتعلم', cat: 'أفعال' },
+                { en: 'speak', ar: 'يتحدث', cat: 'أفعال' },
+                { en: 'listen', ar: 'يستمع', cat: 'أفعال' },
+                { en: 'read', ar: 'يقرأ', cat: 'أفعال' },
+                { en: 'write', ar: 'يكتب', cat: 'أفعال' },
+                { en: 'help', ar: 'يساعد', cat: 'أفعال' },
+                { en: 'know', ar: 'يعرف', cat: 'أفعال' },
+                { en: 'want', ar: 'يريد', cat: 'أفعال' },
+                { en: 'need', ar: 'يحتاج', cat: 'أفعال' },
+                { en: 'start', ar: 'يبدأ', cat: 'أفعال' },
+                { en: 'finish', ar: 'ينهي', cat: 'أفعال' },
+                { en: 'travel', ar: 'يسافر', cat: 'أفعال' },
+                { en: 'find', ar: 'يجد', cat: 'أفعال' },
+                { en: 'open', ar: 'يفتح', cat: 'أفعال' },
+                { en: 'close', ar: 'يغلق', cat: 'أفعال' },
+                { en: 'smile', ar: 'يبتسم', cat: 'أفعال' },
+                { en: 'discover', ar: 'يكتشف', cat: 'أفعال' },
+                { en: 'remember', ar: 'يتذكر', cat: 'أفعال' },
+                { en: 'understand', ar: 'يفهم', cat: 'أفعال' },
+                { en: 'story', ar: 'قصة', cat: 'عام' },
+                { en: 'book', ar: 'كتاب', cat: 'عام' },
+                { en: 'city', ar: 'مدينة', cat: 'عام' },
+                { en: 'future', ar: 'مستقبل', cat: 'عام' },
+                { en: 'dream', ar: 'حلم', cat: 'عام' },
+                { en: 'time', ar: 'وقت', cat: 'عام' },
+                { en: 'place', ar: 'مكان', cat: 'عام' },
+                { en: 'weather', ar: 'طقس', cat: 'عام' },
+                { en: 'journey', ar: 'رحلة', cat: 'سفر' },
+                { en: 'secret', ar: 'سر', cat: 'عام' },
+                { en: 'peace', ar: 'سلام', cat: 'عام' },
+                { en: 'hope', ar: 'أمل', cat: 'عام' },
+                { en: 'patience', ar: 'صبر', cat: 'صفات' },
+                { en: 'respect', ar: 'احترام', cat: 'عام' },
+                { en: 'courage', ar: 'شجاعة', cat: 'صفات' },
+                { en: 'knowledge', ar: 'معرفة', cat: 'عام' },
+                { en: 'library', ar: 'مكتبة', cat: 'عام' },
+                { en: 'mountain', ar: 'جبل', cat: 'سفر' },
+                { en: 'ocean', ar: 'محيط', cat: 'سفر' },
+                { en: 'forest', ar: 'غابة', cat: 'سفر' },
+                { en: 'bridge', ar: 'جسر', cat: 'سفر' },
+                { en: 'morning', ar: 'صباح', cat: 'عام' },
+                { en: 'suddenly', ar: 'فجأة', cat: 'عام' },
+                { en: 'carefully', ar: 'بعناية', cat: 'عام' },
+                { en: 'friendly', ar: 'ودود', cat: 'صفات' },
+                { en: 'wonderful', ar: 'رائع', cat: 'صفات' },
+                { en: 'mystery', ar: 'لغز / غموض', cat: 'عام' },
+                { en: 'solution', ar: 'حل', cat: 'عمل' },
+                { en: 'challenge', ar: 'تحدٍ', cat: 'عمل' },
+                { en: 'success', ar: 'نجاح', cat: 'عمل' },
+                { en: 'memory', ar: 'ذكرى', cat: 'عام' },
+                { en: 'star', ar: 'نجمة', cat: 'عام' }
+            ];
+
+            function getAllDictWords() {
+                return [...customWords, ...BASE_DICT];
+            }
+
+            function lookupMeaning(rawWord) {
+                const clean = String(rawWord).toLowerCase().replace(/[^a-z']/g, '');
+                if (!clean) return 'كلمة إنجليزية';
+                const all = getAllDictWords();
+                const found = all.find(w => w.en.toLowerCase() === clean);
+                if (found) return found.ar;
+                // Check simple plural / ed / ing stripping
+                const stem = clean.replace(/(ing|ed|es|s)$/, '');
+                const foundStem = all.find(w => w.en.toLowerCase() === stem);
+                if (foundStem) return foundStem.ar;
+                return 'اضغط حفظ لمراجعتها في المحفوظات';
+            }
+
+            // ---------- CLICKABLE WORDS RENDERER ----------
+            function renderClickableWords(sentence) {
+                return String(sentence).split(/\s+/).map(token => {
+                    const clean = token.replace(/[^a-zA-Z']/g, '');
+                    if (!clean) return `<span>${escapeHTML(token)} </span>`;
+                    return `<span class="word-chip" onclick="event.stopPropagation(); openWordModal('${escapeAttr(clean)}')">${escapeHTML(token)}</span> `;
+                }).join('');
+            }
+
+            function escapeHTML(str) {
+                return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+            }
+            function escapeAttr(str) {
+                return String(str).replace(/'/g, "\\'");
+            }
+
+            // ---------- WORD MODAL ----------
+            window.openWordModal = function (word) {
+                const ar = lookupMeaning(word);
+                modalWordObj = { en: word, ar: ar };
+                document.getElementById('modal-word-en').textContent = word;
+                document.getElementById('modal-word-ar').textContent = ar;
+                const alreadySaved = savedWords.some(w => w.en.toLowerCase() === word.toLowerCase());
+                const btn = document.getElementById('modal-save-btn');
+                btn.textContent = alreadySaved ? '✅ محفوظة في المحفوظات' : '⭐ حفظ في المحفوظات';
+                document.getElementById('word-modal').classList.remove('hidden');
+            };
+            window.closeWordModal = function () {
+                document.getElementById('word-modal').classList.add('hidden');
+            };
+            window.speakWordModal = function (rate) {
+                if (modalWordObj) window.speakText(modalWordObj.en, rate);
+            };
+            window.saveCurrentModalWord = function () {
+                if (!modalWordObj) return;
+                const exists = savedWords.some(w => w.en.toLowerCase() === modalWordObj.en.toLowerCase());
+                if (!exists) {
+                    savedWords.unshift(modalWordObj);
+                    saveJSON(KEYS.saved, savedWords);
+                    updateHeaderUI();
+                    renderSavedWords();
+                    addXP(5);
+                    showToast('تم حفظ الكلمة بنجاح ⭐');
+                } else {
+                    showToast('الكلمة محفوظة مسبقاً');
+                }
+                closeWordModal();
+            };
+
+            // ---------- CONVERSATIONS DATA & SMART GENERATOR ----------
+            const CATEGORIES = [
+                { id: 'cafe', name: 'في المقهى', icon: '☕', itemsEn: ['coffee', 'iced latte', 'green tea', 'hot chocolate', 'croissant'], itemsAr: ['قهوة', 'لاتيه مثلج', 'شاي أخضر', 'شوكولاتة ساخنة', 'كرواسون'] },
+                { id: 'street', name: 'في الشارع', icon: '🛣️', itemsEn: ['bus station', 'city park', 'nearest pharmacy', 'main bridge', 'metro exit'], itemsAr: ['محطة الحافلات', 'حديقة المدينة', 'أقرب صيدلية', 'الجسر الرئيسي', 'مخرج المترو'] },
+                { id: 'work', name: 'في العمل', icon: '💼', itemsEn: ['project report', 'team meeting', 'client email', 'weekly schedule', 'new presentation'], itemsAr: ['تقرير المشروع', 'اجتماع الفريق', 'بريد العميل', 'الجدول الأسبوعي', 'العرض الجديد'] },
+                { id: 'airport', name: 'في المطار', icon: '✈️', itemsEn: ['boarding pass', 'departure gate', 'luggage bag', 'passport control', 'flight number'], itemsAr: ['بطاقة الصعود', 'بوابة المغادرة', 'حقيبة السفر', 'مراقبة الجوازات', 'رقم الرحلة'] },
+                { id: 'restaurant', name: 'في المطعم', icon: '🍽️', itemsEn: ['dinner menu', 'fresh salad', 'grilled chicken', 'glass of water', 'final bill'], itemsAr: ['قائمة العشاء', 'سلطة طازجة', 'دجاج مشوي', 'كوب ماء', 'الفاتورة النهائية'] },
+                { id: 'hospital', name: 'في المستشفى', icon: '🏥', itemsEn: ['doctor appointment', 'blood test', 'pain medicine', 'emergency room', 'medical report'], itemsAr: ['موعد الطبيب', 'فحص الدم', 'دواء الألم', 'غرفة الطوارئ', 'التقرير الطبي'] },
+                { id: 'shopping', name: 'في التسوق', icon: '🛍️', itemsEn: ['blue jacket', 'running shoes', 'new watch', 'winter coat', 'gift box'], itemsAr: ['سترة زرقاء', 'حذاء رياضي', 'ساعة جديدة', 'معطف شتوي', 'صندوق هدايا'] },
+                { id: 'greetings', name: 'التعارف', icon: '👋', itemsEn: ['your hobby', 'your city', 'your job', 'learning English', 'your weekend'], itemsAr: ['هوايتك', 'مدينتك', 'عملك', 'تعلّم الإنجليزية', 'عطلة نهاية الأسبوع'] }
+            ];
+
+            const TEMPLATES = [
+                { lvl: 'easy', en: 'Could I have the {item}, please?', ar: 'هل يمكنني الحصول على {item} من فضلك؟' },
+                { lvl: 'easy', en: 'Where can I find the {item}?', ar: 'أين يمكنني أن أجد {item}؟' },
+                { lvl: 'easy', en: 'I really like this {item}.', ar: 'أحب هذا الـ {item} حقاً.' },
+                { lvl: 'easy', en: 'Is the {item} ready now?', ar: 'هل {item} جاهز الآن؟' },
+                { lvl: 'medium', en: 'Excuse me, could you help me with the {item}?', ar: 'اعذرني، هل يمكنك مساعدتي بخصوص {item}؟' },
+                { lvl: 'medium', en: 'I have been looking for the {item} since morning.', ar: 'أنا أبحث عن {item} منذ الصباح.' },
+                { lvl: 'medium', en: 'Would you recommend this {item} for today?', ar: 'هل تنصح بـ {item} لهذا اليوم؟' },
+                { lvl: 'medium', en: 'Thank you so much for explaining the {item}.', ar: 'شكراً جزيلاً لك على توضيح {item}.' },
+                { lvl: 'hard', en: 'I would appreciate it if you could confirm the {item} as soon as possible.', ar: 'سأكون ممتناً لو أمكنك تأكيد {item} في أقرب وقت ممكن.' },
+                { lvl: 'hard', en: 'Before we make a final decision, let us review the {item} carefully.', ar: 'قبل أن نتخذ قراراً نهائياً، دعنا نراجع {item} بعناية.' }
+            ];
+
+            const OPENERS = [
+                { en: '', ar: '' },
+                { en: 'Excuse me, ', ar: 'اعذرني، ' },
+                { en: 'Actually, ', ar: 'في الحقيقة، ' },
+                { en: 'Good morning! ', ar: 'صباح الخير! ' },
+                { en: 'Hello there, ', ar: 'مرحباً، ' },
+                { en: 'By the way, ', ar: 'بالمناسبة، ' }
+            ];
+
+            function buildSentencesForCategory(catId, levelFilter, page, pageSize) {
+                const cat = CATEGORIES.find(c => c.id === catId) || CATEGORIES[0];
+                const tpls = levelFilter === 'all' ? TEMPLATES : TEMPLATES.filter(t => t.lvl === levelFilter);
+                const list = [];
+                const startIdx = (page - 1) * pageSize;
+                for (let i = 0; i < pageSize; i++) {
+                    const g = startIdx + i;
+                    const t = tpls[g % tpls.length];
+                    const itemIdx = Math.floor(g / tpls.length) % cat.itemsEn.length;
+                    const opIdx = Math.floor(g / (tpls.length * cat.itemsEn.length)) % OPENERS.length;
+                    const opener = OPENERS[opIdx];
+                    const rawEn = t.en.replace('{item}', cat.itemsEn[itemIdx]);
+                    const finalEn = opener.en ? opener.en + rawEn.charAt(0).toLowerCase() + rawEn.slice(1) : rawEn;
+                    const finalAr = opener.ar + t.ar.replace('{item}', cat.itemsAr[itemIdx]);
+                    list.push({ lvl: t.lvl, en: finalEn, ar: finalAr });
+                }
+                return list;
+            }
+
+            function renderCategories() {
+                const grid = document.getElementById('categories-grid');
+                grid.innerHTML = CATEGORIES.map(c => {
+                    const active = c.id === activeConvCat;
+                    return `<button type="button" onclick="selectConvCategory('${c.id}')" class="shrink-0 flex items-center gap-2 px-4 py-3 rounded-2xl font-bold text-sm transition border ${active ? 'bg-sky-600 text-white border-sky-600 shadow-md' : 'bg-white text-slate-700 border-sky-100 hover:bg-sky-50'}">
+                        <span class="text-xl">${c.icon}</span>
+                        <span class="whitespace-nowrap">${c.name}</span>
+                    </button>`;
+                }).join('');
+            }
+
+            window.selectConvCategory = function (id) {
+                activeConvCat = id;
+                convPage = 1;
+                renderCategories();
+                renderConversations();
+            };
+
+            window.setConvLevel = function (lvl) {
+                activeConvLevel = lvl;
+                convPage = 1;
+                document.querySelectorAll('.clvl-btn').forEach(btn => {
+                    const isA = btn.dataset.clvl === lvl;
+                    const map = {
+                        all: isA ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600',
+                        easy: isA ? 'bg-emerald-600 text-white' : 'bg-emerald-50 text-emerald-700',
+                        medium: isA ? 'bg-pink-600 text-white' : 'bg-pink-50 text-pink-700',
+                        hard: isA ? 'bg-rose-600 text-white' : 'bg-rose-50 text-rose-700'
+                    };
+                    btn.className = 'clvl-btn px-3 py-1.5 rounded-xl text-xs font-bold transition ' + map[btn.dataset.clvl];
+                });
+                renderConversations();
+            };
+
+            window.changeConvPage = function (delta) {
+                convPage = Math.max(1, Math.min(500, convPage + delta));
+                renderConversations();
+                window.scrollTo({ top: 180, behavior: 'smooth' });
+            };
+
+            function renderConversations() {
+                const cat = CATEGORIES.find(c => c.id === activeConvCat) || CATEGORIES[0];
+                document.getElementById('active-cat-title').textContent = cat.icon + ' ' + cat.name;
+                document.getElementById('conv-page-info').textContent = 'صفحة ' + convPage;
+
+                const badges = {
+                    easy: '<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">سهل</span>',
+                    medium: '<span class="px-2.5 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">متوسط</span>',
+                    hard: '<span class="px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">صعب</span>'
+                };
+
+                const sentences = buildSentencesForCategory(activeConvCat, activeConvLevel, convPage, CONV_PAGE_SIZE);
+                const list = document.getElementById('sentences-list');
+                list.innerHTML = sentences.map(s => `
+                    <div class="bg-white rounded-3xl p-4 sm:p-5 border border-sky-100 shadow-sm hover:shadow-md transition flex flex-col justify-between gap-3">
+                        <div class="flex items-center justify-between">
+                            ${badges[s.lvl]}
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="speakText('${escapeAttr(s.en)}', 1.0)" class="px-3 py-1.5 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-bold transition">🔊 استماع</button>
+                                <button type="button" onclick="speakText('${escapeAttr(s.en)}', 0.7)" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">0.7x</button>
+                            </div>
+                        </div>
+                        <div>
+                            <p class="font-en text-base sm:text-lg font-semibold text-slate-800 leading-relaxed">${renderClickableWords(s.en)}</p>
+                            <p class="text-sm text-sky-800 bg-sky-50/70 rounded-xl px-3 py-2 mt-2 font-semibold">${escapeHTML(s.ar)}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // ---------- STORIES LIBRARY (32+ INTERACTIVE STORIES) ----------
+            const STORY_CATALOG = [
+                { id: 's1', icon: '☕', level: 'easy', genre: 'غموض', title: 'مغامرة في المقهى الغامض', desc: 'رسالة تُركت على الطاولة تغير مجرى المساء.', placeEn: 'a quiet cafe near the river', placeAr: 'مقهى هادئ قرب النهر', heroEn: 'a curious student', heroAr: 'طالب فضولي', itemEn: 'a golden key', itemAr: 'مفتاحاً ذهبياً' },
+                { id: 's2', icon: '✈️', level: 'easy', genre: 'سفر', title: 'المسافر في المطار', desc: 'رحلة غير متوقعة تبدأ عند بوابة المغادرة.', placeEn: 'the international airport', placeAr: 'المطار الدولي', heroEn: 'a young traveler', heroAr: 'مسافر شاب', itemEn: 'an old map', itemAr: 'خريطة قديمة' },
+                { id: 's3', icon: '⚔️', level: 'medium', genre: 'مغامرات', title: 'المحارب والزمن', desc: 'بحث شجاع عن الساعة المفقودة في الجبال.', placeEn: 'a snowy mountain', placeAr: 'جبل ثلجي', heroEn: 'a brave warrior', heroAr: 'محارب شجاع', itemEn: 'a silver clock', itemAr: 'ساعة فضية' },
+                { id: 's4', icon: '🏰', level: 'medium', genre: 'تاريخ', title: 'سر القصر القديم', desc: 'داخل حديقة القصر تختبئ مكتبة نادرة.', placeEn: 'an old stone palace', placeAr: 'قصر حجري قديم', heroEn: 'a clever historian', heroAr: 'مؤرخ ذكي', itemEn: 'a rare book', itemAr: 'كتاباً نادراً' },
+                { id: 's5', icon: '🌆', level: 'hard', genre: 'ملهمة', title: 'يوميات في المدينة', desc: 'شاب يبني حلمه وسط مدينة حديثة.', placeEn: 'a bright modern city', placeAr: 'مدينة حديثة مشرقة', heroEn: 'an ambitious engineer', heroAr: 'مهندس طموح', itemEn: 'a blue notebook', itemAr: 'دفتراً أزرق' },
+                { id: 's6', icon: '🚀', level: 'medium', genre: 'خيال علمي', title: 'رسالة من كوكب بعيد', desc: 'محطة الفضاء تلتقط إشارة غامضة.', placeEn: 'a quiet space station', placeAr: 'محطة فضاء هادئة', heroEn: 'an astronaut', heroAr: 'رائد فضاء', itemEn: 'a glowing crystal', itemAr: 'بلورة متوهجة' },
+                { id: 's7', icon: '🌲', level: 'easy', genre: 'مغامرات', title: 'البيت الصغير في الغابة', desc: 'رحلة تخييم هادئة تتحول لاستكشاف ممتع.', placeEn: 'a green forest', placeAr: 'غابة خضراء', heroEn: 'a friendly guide', heroAr: 'دليل ودود', itemEn: 'a wooden compass', itemAr: 'بوصلة خشبية' },
+                { id: 's8', icon: '🏝️', level: 'easy', genre: 'سفر', title: 'جزيرة الأحلام الزرقاء', desc: 'اكتشاف شاطئ مخفي بمياه صافية.', placeEn: 'a peaceful island', placeAr: 'جزيرة هادئة', heroEn: 'a cheerful sailor', heroAr: 'بحار مرح', itemEn: 'a glass bottle', itemAr: 'زجاجة شفافة' },
+                { id: 's9', icon: '🚂', level: 'medium', genre: 'سفر', title: 'القطار الليلي السريع', desc: 'رحلة عبر ثلاث مدن ومحادثة لا تُنسى.', placeEn: 'a warm night train', placeAr: 'قطار ليلي دافئ', heroEn: 'a patient writer', heroAr: 'كاتب صبور', itemEn: 'a vintage ticket', itemAr: 'تذكرة عتيقة' },
+                { id: 's10', icon: '🤖', level: 'hard', genre: 'تقنية', title: 'صديقي الروبوت الذكي', desc: 'مخترعة تبرمج مساعداً آلياً ذكياً.', placeEn: 'a bright science lab', placeAr: 'مختبر علوم مضيء', heroEn: 'a smart programmer', heroAr: 'مبرمج ذكي', itemEn: 'a tiny chip', itemAr: 'شريحة صغيرة' },
+                { id: 's11', icon: '📚', level: 'easy', genre: 'حياة يومية', title: 'صباح في المكتبة الكبرى', desc: 'هدوء وقهوة واكتشاف كتاب مميز.', placeEn: 'a huge quiet library', placeAr: 'مكتبة ضخمة وهادئة', heroEn: 'a quiet reader', heroAr: 'قارئ هادئ', itemEn: 'a dictionary', itemAr: 'قاموساً' },
+                { id: 's12', icon: '🌊', level: 'medium', genre: 'مغامرات', title: 'أسرار أعماق المحيط', desc: 'غواصون يكتشفون سفينة قديمة.', placeEn: 'the deep blue ocean', placeAr: 'المحيط الأزرق العميق', heroEn: 'a bold diver', heroAr: 'غواص جريء', itemEn: 'an iron box', itemAr: 'صندوقاً حديدياً' },
+                { id: 's13', icon: '🕰️', level: 'hard', genre: 'غموض', title: 'متجر الساعات العجيبة', desc: 'كل ساعة تحكي قصة من زمن آخر.', placeEn: 'a tiny watch shop', placeAr: 'متجر ساعات صغير', heroEn: 'a watchmaker', heroAr: 'صانع ساعات', itemEn: 'a pocket watch', itemAr: 'ساعة جيب' },
+                { id: 's14', icon: '🏜️', level: 'medium', genre: 'تاريخ', title: 'قافلة الصحراء الذهبية', desc: 'رحلة تحت النجوم نحو الواحة.', placeEn: 'the golden desert', placeAr: 'الصحراء الذهبية', heroEn: 'a wise merchant', heroAr: 'تاجر حكيم', itemEn: 'a silk scarf', itemAr: 'وشاحاً حريرياً' },
+                { id: 's15', icon: '🎨', level: 'easy', genre: 'ملهمة', title: 'الرسام الذي أحب المطر', desc: 'لوحة بسيطة تمنح الأمل للحي.', placeEn: 'a street gallery', placeAr: 'معرض شارع', heroEn: 'a gentle artist', heroAr: 'فنان لطيف', itemEn: 'a silver brush', itemAr: 'فرشاة فضية' },
+                { id: 's16', icon: '🏥', level: 'medium', genre: 'حياة يومية', title: 'مناوبة ليلية في المستشفى', desc: 'طبيب يكتشف قيمة الابتسامة.', placeEn: 'a busy hospital', placeAr: 'مستشفى مزدحم', heroEn: 'a kind doctor', heroAr: 'طبيب طيب', itemEn: 'a white coat', itemAr: 'معطفاً أبيض' },
+                { id: 's17', icon: '🎓', level: 'easy', genre: 'ملهمة', title: 'أول يوم في الجامعة', desc: 'بداية جديدة مليئة بالأصدقاء.', placeEn: 'a sunny campus', placeAr: 'حرم جامعي مشمس', heroEn: 'a new student', heroAr: 'طالب جديد', itemEn: 'a green bag', itemAr: 'حقيبة خضراء' },
+                { id: 's18', icon: '🔭', level: 'hard', genre: 'خيال علمي', title: 'ليلة الكسوف الكبير', desc: 'عالمة فلك تلتقط صورة نادرة.', placeEn: 'a high tower', placeAr: 'برج مرتفع', heroEn: 'a scientist', heroAr: 'عالمة', itemEn: 'a telescope', itemAr: 'تلسكوباً' },
+                { id: 's19', icon: '🍰', level: 'easy', genre: 'حياة يومية', title: 'مخبز الشارع الصغير', desc: 'رائحة الخبز تجمع الجيران كل صباح.', placeEn: 'a cozy bakery', placeAr: 'مخبز دافئ', heroEn: 'a happy baker', heroAr: 'خباز سعيد', itemEn: 'a recipe', itemAr: 'وصفة سرية' },
+                { id: 's20', icon: '🌉', level: 'medium', genre: 'سفر', title: 'المشي فوق الجسر الطويل', desc: 'جولة مسائية بين ضفتي النهر.', placeEn: 'a river bridge', placeAr: 'جسر النهر', heroEn: 'a photographer', heroAr: 'مصور', itemEn: 'a camera', itemAr: 'كاميرا' },
+                { id: 's21', icon: '🧭', level: 'hard', genre: 'مغامرات', title: 'الطريق إلى الوادي المخفي', desc: 'بعثة تعبر الجبال نحو شلال نادر.', placeEn: 'a misty valley', placeAr: 'وادي ضبابي', heroEn: 'an explorer', heroAr: 'مستكشف', itemEn: 'a journal', itemAr: 'يوميات' },
+                { id: 's22', icon: '💻', level: 'medium', genre: 'تقنية', title: 'ليلة إطلاق التطبيق الجديد', desc: 'فريق صغير يحول فكرة إلى نجاح.', placeEn: 'a startup office', placeAr: 'مكتب شركة ناشئة', heroEn: 'a developer', heroAr: 'مطور', itemEn: 'a laptop', itemAr: 'حاسوباً محمولاً' },
+                { id: 's23', icon: '🌙', level: 'easy', genre: 'حياة يومية', title: 'سهرة تحت ضوء القمر', desc: 'جلسة عائلية دافئة مع حكايات الأجداد.', placeEn: 'a home garden', placeAr: 'حديقة منزل', heroEn: 'a grandfather', heroAr: 'جد محب', itemEn: 'a warm lantern', itemAr: 'فانوساً دافئاً' },
+                { id: 's24', icon: '🗝️', level: 'hard', genre: 'غموض', title: 'الرسالة خلف الصورة', desc: 'اكتشاف سر عائلي عمره خمسون عاماً.', placeEn: 'an old attic', placeAr: 'علية قديمة', heroEn: 'a detective', heroAr: 'محقق ذكي', itemEn: 'a folded note', itemAr: 'ملاحظة مطوية' },
+                { id: 's25', icon: '🚲', level: 'easy', genre: 'حياة يومية', title: 'سباق الدراجات الصباحي', desc: 'يوم رياضي ممتع يعلمنا التعاون.', placeEn: 'a wide city park', placeAr: 'حديقة واسعة', heroEn: 'a fast cyclist', heroAr: 'دراج سريع', itemEn: 'a bright helmet', itemAr: 'خوذة لامعة' },
+                { id: 's26', icon: '🏛️', level: 'hard', genre: 'تاريخ', title: 'كنوز المتحف الوطني', desc: 'جولة خاصة تكشف جمال الحضارات.', placeEn: 'the national museum', placeAr: 'المتحف الوطني', heroEn: 'a curator', heroAr: 'أمين متحف', itemEn: 'an ancient coin', itemAr: 'عملة قديمة' },
+                { id: 's27', icon: '🎵', level: 'easy', genre: 'ملهمة', title: 'العازف في المحطة', desc: 'لحن بسيط يمنح المارة لحظة سلام.', placeEn: 'a subway station', placeAr: 'محطة مترو', heroEn: 'a musician', heroAr: 'موسيقي', itemEn: 'a violin', itemAr: 'كماناً' },
+                { id: 's28', icon: '🌧️', level: 'medium', genre: 'غموض', title: 'مظلة زرقاء في المطر', desc: 'تبادل مظلات يؤدي للقاء غير متوقع.', placeEn: 'a rainy street', placeAr: 'شارع ممطر', heroEn: 'a polite stranger', heroAr: 'غريب مؤدب', itemEn: 'a blue umbrella', itemAr: 'مظلة زرقاء' },
+                { id: 's29', icon: '🌻', level: 'easy', genre: 'ملهمة', title: 'حديقة الأمل الصغيرة', desc: 'بذور صغيرة تزرع الجمال للجميع.', placeEn: 'a sunny yard', placeAr: 'ساحة مشمسة', heroEn: 'a young gardener', heroAr: 'بستانية صغيرة', itemEn: 'seeds', itemAr: 'بذوراً' },
+                { id: 's30', icon: '🛰️', level: 'hard', genre: 'تقنية', title: 'شبكة المستقبل الذكية', desc: 'ربط قرية جبلية بالإنترنت والعالم.', placeEn: 'a remote village', placeAr: 'قرية نائية', heroEn: 'an engineer', heroAr: 'مهندسة', itemEn: 'a solar panel', itemAr: 'لوحاً شمسياً' },
+                { id: 's31', icon: '🍲', level: 'easy', genre: 'سفر', title: 'نكهات من حول العالم', desc: 'رحلة تذوق في سوق ليلي حيوي.', placeEn: 'a night market', placeAr: 'سوق ليلي', heroEn: 'a curious chef', heroAr: 'طاهٍ فضولي', itemEn: 'a spice box', itemAr: 'علبة بهارات' },
+                { id: 's32', icon: '🌅', level: 'easy', genre: 'ملهمة', title: 'بداية يوم مختلف', desc: 'قصة صباحية عن بناء العادات الجيدة.', placeEn: 'a quiet room', placeAr: 'غرفة هادئة', heroEn: 'a learner', heroAr: 'متعلم متحمس', itemEn: 'a daily planner', itemAr: 'مخططاً يومياً' }
+            ];
+
+            function getAllStories() {
+                const built = STORY_CATALOG.map(m => ({
+                    ...m,
+                    sentences: [
+                        { en: `It was a calm morning near ${m.placeEn}.`, ar: `كان صباحاً هادئاً بالقرب من ${m.placeAr}.` },
+                        { en: `On that day, ${m.heroEn} arrived early with a smile.`, ar: `في ذلك اليوم، وصل ${m.heroAr} مبكراً بابتسامة.` },
+                        { en: `Suddenly, something interesting appeared in the corner.`, ar: `فجأة، ظهر شيء مثير للاهتمام في الزاوية.` },
+                        { en: `It was ${m.itemEn} waiting to be discovered.`, ar: `كان ${m.itemAr} ينتظر من يكتشفه.` },
+                        { en: `At first, nobody knew who left it there.`, ar: `في البداية، لم يعرف أحد من تركه هناك.` },
+                        { en: `With calm curiosity, ${m.heroEn} walked closer to look carefully.`, ar: `بفضول هادئ، اقترب ${m.heroAr} لينظر بعناية.` },
+                        { en: `A friendly neighbor smiled and shared a helpful story.`, ar: `ابتسم جار ودود وشارك قصة مفيدة.` },
+                        { en: `They talked together with great kindness and respect.`, ar: `تحدثا معاً بلطف واحترام كبيرين.` },
+                        { en: `Hour by hour, the mystery became clearer and exciting.`, ar: `ساعة تلو الأخرى، أصبح اللغز أوضح ومثيراً.` },
+                        { en: `Before sunset, they finally learned the real secret.`, ar: `قبل غروب الشمس، عرفا أخيراً السر الحقيقي.` },
+                        { en: `Patience, hope, and knowledge always lead to success.`, ar: `الصبر والأمل والمعرفة تقود دائماً إلى النجاح.` },
+                        { en: `That day became a wonderful memory forever.`, ar: `أصبح ذلك اليوم ذكرى رائعة إلى الأبد.` }
+                    ]
+                }));
+                return [...customStories, ...built];
+            }
+
+            window.setStoryLevel = function (lvl) {
+                activeStoryLevel = lvl;
+                document.querySelectorAll('.slvl-btn').forEach(btn => {
+                    const isA = btn.dataset.slvl === lvl;
+                    btn.className = 'slvl-btn px-3.5 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition ' +
+                        (isA ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-sky-50');
+                });
+                renderStoriesGrid();
+            };
+
+            window.renderStoriesGrid = function () {
+                const q = (document.getElementById('story-search-input').value || '').trim().toLowerCase();
+                const badges = {
+                    easy: '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-xs font-bold">سهل</span>',
+                    medium: '<span class="px-2 py-0.5 rounded-full bg-pink-100 text-pink-700 text-xs font-bold">متوسط</span>',
+                    hard: '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-xs font-bold">متقدم</span>'
+                };
+                const filtered = getAllStories().filter(s => {
+                    const okLvl = activeStoryLevel === 'all' || s.level === activeStoryLevel;
+                    const okQ = !q || s.title.toLowerCase().includes(q) || s.desc.toLowerCase().includes(q) || (s.genre && s.genre.toLowerCase().includes(q));
+                    return okLvl && okQ;
+                });
+                const grid = document.getElementById('stories-grid');
+                if (!filtered.length) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl text-slate-500">لا توجد قصص مطابقة لبحثك.</div>`;
+                    return;
+                }
+                grid.innerHTML = filtered.map(s => `
+                    <button type="button" onclick="openStoryReader('${s.id}')" class="text-right bg-white p-5 rounded-3xl border border-sky-100 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition flex flex-col justify-between h-full">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-3xl">${s.icon || '📖'}</span>
+                                <div class="flex items-center gap-1.5">
+                                    ${s.genre ? `<span class="px-2 py-0.5 rounded-full bg-sky-50 text-sky-700 text-[11px] font-bold">${s.genre}</span>` : ''}
+                                    ${badges[s.level] || badges.easy}
+                                </div>
+                            </div>
+                            <h3 class="font-extrabold text-slate-800 text-base">${escapeHTML(s.title)}</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${escapeHTML(s.desc)}</p>
+                        </div>
+                        <div class="mt-4 pt-2.5 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-sky-700">
+                            <span>${s.sentences.length} جملة</span>
+                            <span>اقرأ الآن ←</span>
+                        </div>
+                    </button>
+                `).join('');
+            };
+
+            window.openStoryReader = function (id) {
+                const story = getAllStories().find(s => s.id === id);
+                if (!story) return;
+                activeStoryId = id;
+                activeStorySentenceIdx = null;
+                showAllStoryTrans = false;
+                stopPlayFullStory();
+                document.getElementById('reader-title').textContent = (story.icon || '📖') + ' ' + story.title;
+                document.getElementById('reader-desc').textContent = story.desc;
+                document.getElementById('toggle-trans-btn').textContent = 'إظهار كل الترجمات';
+                document.getElementById('stories-list-view').classList.add('hidden');
+                document.getElementById('story-reader-view').classList.remove('hidden');
+                renderStorySentences();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            };
+
+            window.closeStoryReader = function () {
+                stopPlayFullStory();
+                document.getElementById('story-reader-view').classList.add('hidden');
+                document.getElementById('stories-list-view').classList.remove('hidden');
+            };
+
+            function renderStorySentences() {
+                const story = getAllStories().find(s => s.id === activeStoryId);
+                if (!story) return;
+                const container = document.getElementById('story-sentences-container');
+                container.innerHTML = story.sentences.map((sent, idx) => {
+                    const isActive = idx === activeStorySentenceIdx;
+                    const showAr = isActive || showAllStoryTrans;
+                    return `<div onclick="selectStorySentence(${idx})" class="cursor-pointer bg-white rounded-2xl p-4 border-2 transition ${isActive ? 'border-sky-500 bg-sky-50/70 shadow-md' : 'border-sky-100 hover:border-sky-300'}">
+                        <div class="flex items-start justify-between gap-2">
+                            <p class="font-en text-base sm:text-lg font-semibold text-slate-800 leading-relaxed flex-1">${renderClickableWords(sent.en)}</p>
+                            <span class="shrink-0 w-7 h-7 rounded-full bg-sky-100 text-sky-700 text-xs font-bold flex items-center justify-center">${idx + 1}</span>
+                        </div>
+                        ${showAr ? `<p class="text-sm font-bold text-sky-800 mt-2 pt-2 border-t border-sky-200/70">${escapeHTML(sent.ar)}</p>` : ''}
+                    </div>`;
+                }).join('');
+            }
+
+            window.selectStorySentence = function (idx) {
+                stopPlayFullStory();
+                const story = getAllStories().find(s => s.id === activeStoryId);
+                if (!story || !story.sentences[idx]) return;
+                activeStorySentenceIdx = idx;
+                renderStorySentences();
+                window.speakText(story.sentences[idx].en, 0.95);
+            };
+
+            window.toggleAllStoryTranslations = function () {
+                showAllStoryTrans = !showAllStoryTrans;
+                document.getElementById('toggle-trans-btn').textContent = showAllStoryTrans ? 'إخفاء الترجمات' : 'إظهار كل الترجمات';
+                renderStorySentences();
+            };
+
+            function stopPlayFullStory() {
+                isPlayingStory = false;
+                clearTimeout(playStoryTimer);
+                if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+                const btn = document.getElementById('play-story-btn');
+                if (btn) {
+                    btn.className = 'px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold transition';
+                    btn.textContent = '▶ تشغيل القصة بالكامل';
+                }
+            }
+
+            window.togglePlayFullStory = function () {
+                if (isPlayingStory) {
+                    stopPlayFullStory();
+                    return;
+                }
+                const story = getAllStories().find(s => s.id === activeStoryId);
+                if (!story || !story.sentences.length) return;
+                isPlayingStory = true;
+                const btn = document.getElementById('play-story-btn');
+                btn.className = 'px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs sm:text-sm font-bold transition';
+                btn.textContent = '⏹ إيقاف القراءة';
+
+                let idx = (activeStorySentenceIdx !== null && activeStorySentenceIdx < story.sentences.length - 1) ? activeStorySentenceIdx : 0;
+                const step = () => {
+                    if (!isPlayingStory || idx >= story.sentences.length) {
+                        stopPlayFullStory();
+                        return;
+                    }
+                    activeStorySentenceIdx = idx;
+                    renderStorySentences();
+                    if (!('speechSynthesis' in window)) {
+                        stopPlayFullStory();
+                        return;
+                    }
+                    window.speechSynthesis.cancel();
+                    const u = new SpeechSynthesisUtterance(story.sentences[idx].en);
+                    u.lang = 'en-US';
+                    u.rate = 0.95;
+                    if (preferredVoice) u.voice = preferredVoice;
+                    u.onend = () => {
+                        idx++;
+                        playStoryTimer = setTimeout(step, 500);
+                    };
+                    window.speechSynthesis.speak(u);
+                };
+                step();
+            };
+
+            // Add Story Modal
+            window.openAddStoryModal = function () {
+                document.getElementById('add-story-modal').classList.remove('hidden');
+            };
+            window.closeAddStoryModal = function () {
+                document.getElementById('add-story-modal').classList.add('hidden');
+            };
+            document.getElementById('add-story-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const title = document.getElementById('new-story-title').value.trim();
+                const desc = document.getElementById('new-story-desc').value.trim();
+                const level = document.getElementById('new-story-level').value;
+                const lines = document.getElementById('new-story-lines').value.split('\n').map(l => l.trim()).filter(Boolean);
+                const sentences = lines.map(line => {
+                    const parts = line.split('|');
+                    return { en: (parts[0] || '').trim(), ar: (parts[1] || 'بدون ترجمة').trim() };
+                }).filter(s => s.en);
+                if (!title || !sentences.length) return;
+                customStories.unshift({
+                    id: 'cs_' + Date.now(),
+                    icon: '✨',
+                    genre: 'قصتك',
+                    level, title, desc, sentences
+                });
+                saveJSON(KEYS.customStories, customStories);
+                e.target.reset();
+                closeAddStoryModal();
+                renderStoriesGrid();
+                showToast('تمت إضافة قصتك بنجاح!');
+            });
+
+            // ---------- DICTIONARY ----------
+            const DICT_CATS = ['الكل', 'محادثة', 'طعام', 'سفر', 'عمل', 'أفعال', 'صفات', 'عام'];
+            const ALPHABET = ['الكل', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')];
+
+            function renderDictFilters() {
+                document.getElementById('dict-categories').innerHTML = DICT_CATS.map(c => {
+                    const a = c === activeDictCat;
+                    return `<button type="button" onclick="setDictCat('${c}')" class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-bold transition ${a ? 'bg-sky-600 text-white' : 'bg-slate-100 text-slate-600 hover:bg-sky-50'}">${c}</button>`;
+                }).join('');
+                document.getElementById('dict-alphabet').innerHTML = ALPHABET.map(l => {
+                    const a = l === activeDictLetter;
+                    return `<button type="button" onclick="setDictLetter('${l}')" class="shrink-0 px-2.5 py-1 rounded-lg text-xs font-bold transition ${a ? 'bg-sky-600 text-white' : 'bg-sky-50 text-sky-700 hover:bg-sky-100'}">${l}</button>`;
+                }).join('');
+            }
+            window.setDictCat = function (c) {
+                activeDictCat = c;
+                renderDictFilters();
+                renderDictionary();
+            };
+            window.setDictLetter = function (l) {
+                activeDictLetter = l;
+                renderDictFilters();
+                renderDictionary();
+            };
+
+            window.renderDictionary = function () {
+                const q = (document.getElementById('dict-search-input').value || '').trim().toLowerCase();
+                const filtered = getAllDictWords().filter(w => {
+                    const okCat = activeDictCat === 'الكل' || w.cat === activeDictCat;
+                    const okLtr = activeDictLetter === 'الكل' || w.en.toUpperCase().startsWith(activeDictLetter);
+                    const okQ = !q || w.en.toLowerCase().includes(q) || w.ar.includes(q);
+                    return okCat && okLtr && okQ;
+                });
+                const grid = document.getElementById('dictionary-grid');
+                if (!filtered.length) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-10 bg-white rounded-3xl text-slate-500">لم يتم العثور على كلمات مطابقة.</div>`;
+                    return;
+                }
+                grid.innerHTML = filtered.map(w => `
+                    <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-en font-extrabold text-sky-700 text-lg">${escapeHTML(w.en)}</div>
+                            <div class="text-sm font-bold text-slate-700">${escapeHTML(w.ar)}</div>
+                            <span class="inline-block mt-1 px-2 py-0.5 rounded-full bg-sky-50 text-sky-600 text-[11px] font-bold">${escapeHTML(w.cat)}</span>
+                        </div>
+                        <button type="button" onclick="speakText('${escapeAttr(w.en)}', 1.0)" class="w-10 h-10 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-base shrink-0 transition">🔊</button>
+                    </div>
+                `).join('');
+            };
+
+            window.openAddWordModal = function () {
+                document.getElementById('add-word-modal').classList.remove('hidden');
+            };
+            window.closeAddWordModal = function () {
+                document.getElementById('add-word-modal').classList.add('hidden');
+            };
+            document.getElementById('add-word-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const en = document.getElementById('new-word-en').value.trim();
+                const ar = document.getElementById('new-word-ar').value.trim();
+                const cat = document.getElementById('new-word-cat').value;
+                if (!en || !ar) return;
+                customWords.unshift({ en, ar, cat });
+                saveJSON(KEYS.customWords, customWords);
+                e.target.reset();
+                closeAddWordModal();
+                renderDictionary();
+                showToast('تمت إضافة الكلمة إلى القاموس!');
+            });
+
+            // ---------- SAVED WORDS ----------
+            function renderSavedWords() {
+                const grid = document.getElementById('saved-words-grid');
+                if (!savedWords.length) {
+                    grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-3xl border border-sky-100 text-slate-500">لا توجد كلمات محفوظة بعد. اضغط على أي كلمة إنجليزية في المحادثات أو القصص لحفظها هنا!</div>`;
+                    return;
+                }
+                grid.innerHTML = savedWords.map((w, idx) => `
+                    <div class="bg-white rounded-2xl p-4 border border-sky-100 shadow-sm flex items-center justify-between gap-2">
+                        <div>
+                            <div class="font-en font-extrabold text-sky-700 text-lg">${escapeHTML(w.en)}</div>
+                            <div class="text-sm font-bold text-slate-700">${escapeHTML(w.ar)}</div>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" onclick="speakText('${escapeAttr(w.en)}', 1.0)" class="w-9 h-9 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 transition">🔊</button>
+                            <button type="button" onclick="removeSavedWord(${idx})" class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold transition">🗑</button>
+                        </div>
+                    </div>
+                `).join('');
+            }
+            window.removeSavedWord = function (idx) {
+                savedWords.splice(idx, 1);
+                saveJSON(KEYS.saved, savedWords);
+                updateHeaderUI();
+                renderSavedWords();
+                showToast('تم حذف الكلمة');
+            };
+
+            // ---------- INTERACTIVE TRANSLATOR (TEXT + IMAGE OCR + CAMERA OCR) ----------
+            let transDirection = 'en-ar';
+            let translateDebounceTimer = null;
+            let lastTranslatedText = '';
+            let cameraStream = null;
+
+            window.switchTranslatorMode = function (mode) {
+                if (mode !== 'camera') stopLiveCamera();
+                ['text', 'image', 'camera'].forEach(m => {
+                    const el = document.getElementById('tmode-' + m);
+                    if (el) el.classList.toggle('hidden', m !== mode);
+                });
+                document.querySelectorAll('.tmode-btn').forEach(btn => {
+                    const active = btn.dataset.tmode === mode;
+                    btn.className = 'tmode-btn px-3.5 py-1.5 rounded-xl text-xs font-bold transition ' +
+                        (active ? 'bg-sky-600 text-white' : 'text-slate-600 hover:bg-sky-50');
+                });
+            };
+
+            window.swapTranslationDirection = function () {
+                transDirection = transDirection === 'en-ar' ? 'ar-en' : 'en-ar';
+                document.getElementById('trans-dir-label').textContent =
+                    transDirection === 'en-ar' ? 'الإنجليزية ← العربية' : 'العربية ← الإنجليزية';
+                runDirectTranslation();
+            };
+
+            window.clearTranslationInput = function () {
+                document.getElementById('trans-source-input').value = '';
+                document.getElementById('trans-output-words').textContent = 'ستظهر الترجمة هنا...';
+                lastTranslatedText = '';
+            };
+
+            window.speakSourceText = function (rate) {
+                const text = document.getElementById('trans-source-input').value.trim();
+                if (!text) return;
+                window.speakText(text, rate);
+            };
+
+            window.copyTranslationResult = function () {
+                if (!lastTranslatedText) return;
+                try {
+                    const ta = document.createElement('textarea');
+                    ta.value = lastTranslatedText;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    showToast('تم نسخ الترجمة 📋');
+                } catch (e) {
+                    showToast('تعذر النسخ');
+                }
+            };
+
+            async function translateViaAPI(text, pair) {
+                const langpair = pair === 'ar-en' ? 'ar|en' : 'en|ar';
+                const url = 'https://api.mymemory.translated.net/get?q=' + encodeURIComponent(text) + '&langpair=' + encodeURIComponent(langpair);
+                const resp = await fetch(url);
+                if (!resp.ok) throw new Error('Network error');
+                const data = await resp.json();
+                const translated = data && data.responseData && data.responseData.translatedText;
+                if (!translated) throw new Error('Empty translation');
+                return translated;
+            }
+
+            function localFallbackTranslate(text, pair) {
+                const all = getAllDictWords();
+                if (pair === 'en-ar') {
+                    return text.split(/\s+/).map(tok => {
+                        const clean = tok.toLowerCase().replace(/[^a-z']/g, '');
+                        const found = all.find(w => w.en.toLowerCase() === clean);
+                        return found ? found.ar : tok;
+                    }).join(' ');
+                }
+                return text.split(/\s+/).map(tok => {
+                    const found = all.find(w => w.ar.includes(tok) && tok.length > 1);
+                    return found ? found.en : tok;
+                }).join(' ');
+            }
+
+            window.runDirectTranslation = function () {
+                const text = document.getElementById('trans-source-input').value.trim();
+                const outEl = document.getElementById('trans-output-words');
+                const statusEl = document.getElementById('trans-status-badge');
+                if (!text) {
+                    outEl.textContent = 'ستظهر الترجمة هنا...';
+                    statusEl.textContent = 'جاهز';
+                    lastTranslatedText = '';
+                    return;
+                }
+                clearTimeout(translateDebounceTimer);
+                statusEl.textContent = 'جاري الترجمة...';
+                translateDebounceTimer = setTimeout(async () => {
+                    try {
+                        const translated = await translateViaAPI(text, transDirection);
+                        lastTranslatedText = translated;
+                        outEl.innerHTML = transDirection === 'en-ar'
+                            ? escapeHTML(translated)
+                            : renderClickableWords(translated);
+                        statusEl.textContent = 'تمت الترجمة';
+                    } catch (e) {
+                        const fallback = localFallbackTranslate(text, transDirection);
+                        lastTranslatedText = fallback;
+                        outEl.innerHTML = transDirection === 'en-ar'
+                            ? escapeHTML(fallback)
+                            : renderClickableWords(fallback);
+                        statusEl.textContent = 'ترجمة محلية';
+                    }
+                }, 400);
+            };
+
+            window.translateExtractedText = async function (text, targetId) {
+                const clean = (text || '').trim();
+                const target = document.getElementById(targetId);
+                if (!clean || !target) return;
+                target.textContent = 'جاري ترجمة النص المستخرج...';
+                try {
+                    const translated = await translateViaAPI(clean, 'en-ar');
+                    target.textContent = translated;
+                } catch (e) {
+                    target.textContent = localFallbackTranslate(clean, 'en-ar');
+                }
+            };
+
+            async function runOCRFromSource(source, statusElId, textAreaId, translationId) {
+                const statusEl = document.getElementById(statusElId);
+                const textArea = document.getElementById(textAreaId);
+                if (!window.Tesseract || typeof window.Tesseract.recognize !== 'function') {
+                    statusEl.textContent = 'محرك OCR غير متاح حالياً، يمكنك الكتابة يدوياً';
+                    return;
+                }
+                try {
+                    statusEl.textContent = 'جاري استخراج النص...';
+                    const res = await window.Tesseract.recognize(source, 'eng');
+                    const extracted = (res && res.data && res.data.text ? res.data.text : '').trim();
+                    if (!extracted) {
+                        statusEl.textContent = 'لم يتم العثور على نص واضح';
+                        return;
+                    }
+                    textArea.value = extracted;
+                    statusEl.textContent = 'تم الاستخراج ✅';
+                    addXP(5);
+                    await translateExtractedText(extracted, translationId);
+                } catch (e) {
+                    statusEl.textContent = 'تعذر قراءة الصورة، يمكنك تعديل النص يدوياً';
+                }
+            }
+
+            document.getElementById('ocr-image-input').addEventListener('change', (e) => {
+                const file = e.target.files && e.target.files[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = (ev) => {
+                    const dataUrl = ev.target.result;
+                    document.getElementById('ocr-image-preview').src = dataUrl;
+                    document.getElementById('ocr-image-preview-wrap').classList.remove('hidden');
+                    runOCRFromSource(dataUrl, 'ocr-upload-status', 'ocr-upload-text', 'ocr-upload-translation');
+                };
+                reader.readAsDataURL(file);
+            });
+
+            window.startLiveCamera = async function () {
+                const errBox = document.getElementById('camera-error-box');
+                const statusEl = document.getElementById('camera-ocr-status');
+                errBox.classList.add('hidden');
+                if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                    errBox.textContent = 'الكاميرا غير مدعومة في هذا المتصفح.';
+                    errBox.classList.remove('hidden');
+                    return;
+                }
+                try {
+                    cameraStream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: { ideal: 'environment' } },
+                        audio: false
+                    });
+                    const video = document.getElementById('camera-video');
+                    video.srcObject = cameraStream;
+                    document.getElementById('capture-camera-btn').disabled = false;
+                    statusEl.textContent = 'الكاميرا تعمل ✅';
+                } catch (e) {
+                    errBox.textContent = 'تعذر الوصول إلى الكاميرا. تأكد من منح الإذن أو استخدم رفع الصورة.';
+                    errBox.classList.remove('hidden');
+                    statusEl.textContent = 'فشل التشغيل';
+                }
+            };
+
+            window.stopLiveCamera = function () {
+                if (cameraStream) {
+                    cameraStream.getTracks().forEach(t => t.stop());
+                    cameraStream = null;
+                }
+                const video = document.getElementById('camera-video');
+                if (video) video.srcObject = null;
+                const capBtn = document.getElementById('capture-camera-btn');
+                if (capBtn) capBtn.disabled = true;
+                const statusEl = document.getElementById('camera-ocr-status');
+                if (statusEl) statusEl.textContent = 'الكاميرا متوقفة';
+            };
+
+            window.captureAndTranslateCamera = function () {
+                const video = document.getElementById('camera-video');
+                const canvas = document.getElementById('camera-canvas');
+                if (!cameraStream || !video.videoWidth) return;
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                const ctx = canvas.getContext('2d');
+                ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+                const snapshot = canvas.toDataURL('image/png');
+                runOCRFromSource(snapshot, 'camera-ocr-status', 'camera-ocr-text', 'camera-ocr-translation');
+            };
+
+            // ---------- BOOT ----------
+            if (currentUser && currentUser.name) {
+                enterApp();
+            }
+        })();
+    </script>
+</body>
+</html>
